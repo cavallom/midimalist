@@ -380,8 +380,8 @@
         midimsg.channel = 1;
 
         const vals = new Midimalist().chonoffccpc();
-        let val0 = vals.find((element) => element.channel == 1);
-        let val1 = vals.find((element) => element.channel == 12);
+        let val0 = vals.find((element) => element.channel === 1);
+        let val1 = vals.find((element) => element.channel === 12);
         
         /* const auto = new Auto("Fiat", "500") */;   
         function noteonsend(output) {

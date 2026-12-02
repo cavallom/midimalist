@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Attach to Brave",
+            "port": 9222,
+            "url": "http://localhost/midimalist/",
+            "webRoot": "${workspaceFolder}",
+            "sourceMaps": true,
+            "runtimeExecutable": "/usr/bin/brave-browser",
+            "runtimeArgs": ["--remote-debugging-port=9222"]            
+        }
+    ]
+}   

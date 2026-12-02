@@ -379,9 +379,9 @@
         midimsg.type = "pc";
         midimsg.channel = 1;
 
-        const vals = new Midimalist();
-        let val0 = vals.chonoffccpc()[0];
-        let val1 = vals.chonoffccpc()[1];
+        const vals = new Midimalist().chonoffccpc();
+        let val0 = vals[0];
+        let val1 = vals[1];
         
         /* const auto = new Auto("Fiat", "500") */;   
         function noteonsend(output) {

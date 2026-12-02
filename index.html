@@ -7,11 +7,39 @@
     <link rel="icon" href="data:," /> 
     <script>
 
+        class SendMidiMessage {
+            constructor(type, channel, valuea, valueb) {
+            this.type = type;
+            this.channel = channel;
+            this.valuea = valuea;
+            this.valueb = valueb;
+            }
+            
+            send(output) {
+                return this;
+            }
+        }
+
+        /* const auto = new Auto("Fiat", "500") */;   
+        function noteonsend(output) {
+            //output.send([chonoffccpc()[0].hexon, notes()[96].hexnote, values()[127].hexvalue]); 
+            const sendmg = new SendMidiMessage("nn", chonoffccpc()[0].hexon, notes()[96].hexnote, values()[127].hexvalue);
+            output.send([sendmg.channel, sendmg.valuea, sendmg.valueb]);
+        }
+        function noteoffsend(output) {
+            //output.send([chonoffccpc()[0].hexon, notes()[96].hexnote, values()[127].hexvalue]); 
+            const sendmg = new SendMidiMessage("nf", chonoffccpc()[0].hexoff, notes()[96].hexnote, values()[0].hexvalue);
+            output.send([sendmg.channel, sendmg.valuea, sendmg.valueb], performance.now() + 500);
+        }        
         function ccsend(output) {
-            output.send([chonoffccpc()[0].hexcc, values()[7].hexvalue, values()[100].hexvalue])
+            //output.send([chonoffccpc()[0].hexcc, values()[7].hexvalue, values()[100].hexvalue]);
+            const sendmg = new SendMidiMessage("cc", chonoffccpc()[0].hexcc, values()[7].hexvalue, values()[100].hexvalue);
+            output.send([sendmg.channel, sendmg.valuea, sendmg.valueb]);
         }
         function pcsend(output) {
-            output.send([chonoffccpc()[0].hexpc, values()[100].hexvalue])
+            //output.send([chonoffccpc()[0].hexpc, values()[100].hexvalue])
+            const sendmg = new SendMidiMessage("pc", chonoffccpc()[0].hexpc, values()[100].hexvalue, values()[4].hexvalue);
+            output.send([sendmg.channel, sendmg.valueb]);
         }
         function values() {
             return [
@@ -144,8 +172,7 @@
                 , { index: 126, value: 126, hexvalue: 0x7E }
                 , { index: 127, value: 127, hexvalue: 0x7F }
             ]
-        }
-        
+        }        
         function chonoffccpc() {
             return [
                 { index: 0, channel: 1, hexon: 0x90, hexoff: 0x80, hexcc: 0xB0, hexpc: 0xC0 }
@@ -328,16 +355,22 @@
                     // 3. Send a Note On message (Channel 1, Middle C, Velocity 127)
                     // Hex: 0x90 = Note On (Ch 1), 60 = Middle C, 127 = Max Velocity
                     //output.send([0x90, 60, 127]);
-                    output.send([chonoffccpc()[0].hexon, notes()[96].hexnote, values()[127].hexvalue]); 
+
+                    //note on msg
+                    //output.send([chonoffccpc()[0].hexon, notes()[96].hexnote, values()[127].hexvalue]);
+                    noteonsend(output);
 
                     // 4. Optionally send a Note Off message after a delay
                     // Using performance.now() for precise timing
                     //output.send([0x80, 60, 0], performance.now() + 500);
-                    output.send([chonoffccpc()[0].hexoff, notes()[96].hexnote, values()[0].hexvalue], performance.now() + 500);
 
+                    //note off msg
+                    //output.send([chonoffccpc()[0].hexoff, notes()[96].hexnote, values()[0].hexvalue], performance.now() + 500);
+                    noteoffsend(output);
 
                     //cc msg
                     ccsend(output);
+                    //pc msg
                     pcsend(output);
                 }
             }

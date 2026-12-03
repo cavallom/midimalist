@@ -17,7 +17,7 @@
                     this.delay = delay;
                     console.log("NoteMidiMessage instance created");
                 }
-                sendMidiMessage(notemidimessage) {
+                sendNoteMidiMessage(notemidimessage) {
                     return notemidimessage;
                 }
             };
@@ -71,9 +71,46 @@
                 }
             };
             static MidiDevices = class MidiDevices {
-                constructor(mididevices = []) {
-                    this.mididevices = mididevices;
+                constructor(inputs = [], outputs = []) {
+                    this.inputs = inputs;
+                    this.outputs = outputs;
                     console.log("MidiDevices instance created");
+                }
+                getMidiDevices(midiAccess) {
+                    for (const input of midiAccess.inputs.values()) {
+                        console.log(`Input: ${input.name} (${input.id})`);
+                        // Listen for incoming MIDI messages
+                        //input.close();
+                        input.onmidimessage = (event) => {
+                            console.log(`INPUT MIDI Device: ${input.name} | Message: ${event.data}`);
+                        };
+                        this.inputs.push(input);
+                    }
+                    for (const output of midiAccess.outputs.values()) {
+                        console.log(`output: ${output.name} (${output.id})`);
+                        // Listen for incoming MIDI messages
+                        //input.close();
+                        output.onmidimessage = (event) => {
+                            console.log(`OUTPUT MIDI Device: ${output.name} | Message: ${event.data}`);
+                        };
+                        this.outputs.push(output);
+                    }
+                    return this;                    
+                }
+            };
+            static MidiAccess = class MidiAccess {
+                constructor(access) {
+                    this.access = access;
+                    console.log("MidiAccess instance created");
+                }
+                getMidiAccess() {
+                    if (navigator.requestMIDIAccess) {
+                        this.access = true;
+                    } else {
+                        this.access = false;
+                        console.log('Web MIDI is not supported in this browser.');
+                    }
+                    return this;
                 }
             };
             values() {
@@ -374,6 +411,22 @@
                 return this;
             }
         }
+
+/*         let isaccess = new Midimalist
+            .MidiAccess()
+            .getMidiAccess().access; //direct
+
+        //let devices = null;
+
+        //if (isaccess) {
+            let devices = new Midimalist
+            .MidiDevices()
+            .getMidiDevices(isaccess);
+
+            console.log("ciao"); */
+        //}
+        //let x = new Midimalist.MidiAccess();
+        //let xx = x.access;
 
         const midimsg = new Midimalist.PcMidiMessage();
         midimsg.type = "pc";
@@ -699,7 +752,13 @@
         function onMIDISuccess(midiAccess) {
             console.log('MIDI access granted');
             
-            // List available inputs
+            let devices = new Midimalist
+            .MidiDevices()
+            .getMidiDevices(midiAccess);
+            //devices.filter(device => device.type === 'input' && device.manufacturer === 'Akai Professional') // tutte
+            //devices.find(device => device.type === 'input' && device.manufacturer === 'Akai Professional') // la prima
+
+/*             // List available inputs
             for (const input of midiAccess.inputs.values()) {
                 console.log(`Input: ${input.name} (${input.id})`);
                 // Listen for incoming MIDI messages
@@ -707,11 +766,21 @@
                 input.onmidimessage = (event) => {
                     console.log(`MIDI Device: ${input.name} | Message: ${event.data}`);
                 };
-            }
-            
-            // List available outputs
+            } */
+
+            devices.outputs.forEach(output => {
+
+                    noteonsend(output);
+                    noteoffsend(output);
+                    ccsend(output);
+                    pcsend(output);
+                
+
+                
+            });
+/*             // List available outputs
             for (const output of midiAccess.outputs.values()) {
-                console.log(`Output: ${output.name} (${output.id})`);
+                //console.log(`Output: ${output.name} (${output.id})`);
                 //output.close();
 
                 if (output) {
@@ -736,7 +805,7 @@
                     //pc msg
                     pcsend(output);
                 }
-            }
+            } */
         }
 
         function onMIDIFailure(msg) {

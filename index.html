@@ -311,7 +311,7 @@
                 }
                 sendNoteMidiMessage() {
                     let nota = Midimalist.notes.find(note => note.note === this.note).hexnote;
-                    let channel = Midimalist.chonoffccpc.find(element => element.index === this.channel)
+                    let channel = Midimalist.chonoffccpc.find(element => element.channel === this.channel);
                     if (this.state) {
                         this.output.send([channel.hexon, nota, this.velocity], performance.now() + this.delayon);
                         this.output.send([channel.hexoff, nota, 0], performance.now() + this.delayoff);
@@ -321,24 +321,31 @@
                 }
             };
             static PcMidiMessage = class PcMidiMessage {
-                constructor(channel, program) {
+                constructor(output, channel, program) {
+                    this.output = output,
                     this.channel = channel;
                     this.program = program;
                     console.log("PcMidiMessage instance created");
                 }
-                sendPcMidiMessage(sendpcmidimessage) {
-                    return sendpcmidimessage;
+                sendPcMidiMessage() {
+                    let channel = Midimalist.chonoffccpc.find(element => element.channel === this.channel);
+                    let prg = Midimalist.values.find(element => element.index === this.program -1);
+                    this.output.send([channel.hexpc, prg.hexvalue]);
                 }
             };
             static CcMidiMessage = class CcMidiMessage {
-                constructor(channel, cc, value) {
+                constructor(output, channel, cc, value) {
+                    this.output = output,
                     this.channel = channel;
                     this.cc = cc;
                     this.value = value;
                     console.log("CcMidiMessage instance created");
                 }
-                sendCcMidiMessage(sendccmidimessage) {
-                    return sendccmidimessage;
+                sendCcMidiMessage() {
+                    let channel = Midimalist.chonoffccpc.find(element => element.channel === this.channel);
+                    let cc = Midimalist.values.find(element => element.index === this.cc);
+                    let val = Midimalist.values.find(element => element.index === this.value);
+                    this.output.send([channel.hexcc, cc.hexvalue, val.hexvalue]);
                 }
             };
             static MidiDevice = class MidiDevice {
@@ -462,13 +469,29 @@
             console.log(sendnote);
             return sendnote;
         }
-        
+        function programchange() {
+            let pc = new Midimalist
+                .PcMidiMessage(
+                    MIDI_DEVICES.outputs[7]
+                    , 1
+                    , 7)
+                .sendPcMidiMessage();       
+        }        
+        function controlchange() {
+            let cc = new Midimalist
+                .CcMidiMessage(
+                    MIDI_DEVICES.outputs[8]
+                    , 1
+                    , 74
+                    , 1)
+                .sendCcMidiMessage();    
+        } 
         </script>
     </head>
 <body>
 
 <h1>midimalist</h1>
 <p>midimalist</p>
-<input type="button" value="PLAY NOTE" onclick="playnote()"
+<input type="button" value="PLAY NOTE" onclick="playnote()"> <input type="button" value="PROGRAM CHANGE" onclick="programchange()"> <input type="button" value="CONTROL CHANGE" onclick="controlchange()">
 </body>
 </html>

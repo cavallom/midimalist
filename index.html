@@ -6,115 +6,11 @@
     <title>midimalist</title>
     <link rel="icon" href="data:," /> 
     <script>
-
+let devices;
         class Midimalist {
-            static NoteMidiMessage = class NoteMidiMessage {
-                constructor(state, channel, note, velocity, delay) {
-                    this.state = state,
-                    this.channel = channel;
-                    this.valuea = note;
-                    this.valueb = velocity;
-                    this.delay = delay;
-                    console.log("NoteMidiMessage instance created");
-                }
-                sendNoteMidiMessage(notemidimessage) {
-                    return notemidimessage;
-                }
-            };
-            static PcMidiMessage = class PcMidiMessage {
-                constructor(channel, program) {
-                    this.channel = channel;
-                    this.program = program;
-                    console.log("PcMidiMessage instance created");
-                }
-                sendPcMidiMessage(sendpcmidimessage) {
-                    return sendpcmidimessage;
-                }
-            };
-            static CcMidiMessage = class CcMidiMessage {
-                constructor(channel, cc, value) {
-                    this.channel = channel;
-                    this.cc = cc;
-                    this.value = value;
-                    console.log("CcMidiMessage instance created");
-                }
-                sendCcMidiMessage(sendccmidimessage) {
-                    return sendccmidimessage;
-                }
-            };
-            static MidiDevice = class MidiDevice {
-                constructor(id, name, input, output, connected) {
-                    this.id = id;
-                    this.name = name;
-                    this.input = input;
-                    this.output = output;
-                    this.connected = connected;
-                    console.log("MidiDevice instance created");
-                }
-            };
-            static NoteMidiMessages = class NoteMidiMessages {
-                constructor(notemidimessages = []) {
-                    this.notemidimessages = notemidimessages;
-                    console.log("NoteMidiMessages instance created");
-                }
-            };
-            static PcMidiMessages = class PcMidiMessages {
-                constructor(pcmidimessages = []) {
-                    this.pcmidimessages = pcmidimessages;
-                    console.log("PcMidiMessages instance created");
-                }
-            };
-            static CcMidiMessages = class CcMidiMessages {
-                constructor(ccmidimessages = []) {
-                    this.ccmidimessages = ccmidimessages;
-                    console.log("CcMidiMessages instance created");
-                }
-            };
-            static MidiDevices = class MidiDevices {
-                constructor(inputs = [], outputs = []) {
-                    this.inputs = inputs;
-                    this.outputs = outputs;
-                    console.log("MidiDevices instance created");
-                }
-                getMidiDevices(midiAccess) {
-                    for (const input of midiAccess.inputs.values()) {
-                        console.log(`Input: ${input.name} (${input.id})`);
-                        // Listen for incoming MIDI messages
-                        //input.close();
-                        input.onmidimessage = (event) => {
-                            console.log(`INPUT MIDI Device: ${input.name} | Message: ${event.data}`);
-                        };
-                        this.inputs.push(input);
-                    }
-                    for (const output of midiAccess.outputs.values()) {
-                        console.log(`output: ${output.name} (${output.id})`);
-                        // Listen for incoming MIDI messages
-                        //input.close();
-                        output.onmidimessage = (event) => {
-                            console.log(`OUTPUT MIDI Device: ${output.name} | Message: ${event.data}`);
-                        };
-                        this.outputs.push(output);
-                    }
-                    return this;                    
-                }
-            };
-            static MidiAccess = class MidiAccess {
-                constructor(access) {
-                    this.access = access;
-                    console.log("MidiAccess instance created");
-                }
-                getMidiAccess() {
-                    if (navigator.requestMIDIAccess) {
-                        this.access = true;
-                    } else {
-                        this.access = false;
-                        console.log('Web MIDI is not supported in this browser.');
-                    }
-                    return this;
-                }
-            };
-            values() {
-                return [
+            constructor(values, chonoffccpc, notes) {
+            this.values = 
+                [
                     { index: 0, value: 0, hexvalue: 0x00 }
                     , { index: 1, value: 1, hexvalue: 0x01 }
                     , { index: 2, value: 2, hexvalue: 0x02 }
@@ -243,10 +139,9 @@
                     , { index: 125, value: 125, hexvalue: 0x7D }
                     , { index: 126, value: 126, hexvalue: 0x7E }
                     , { index: 127, value: 127, hexvalue: 0x7F }
-                ]
-            }        
-            chonoffccpc() {
-                return [
+                ];                   
+            this.chonoffccpc = 
+                [
                     { index: 0, channel: 1, hexon: 0x90, hexoff: 0x80, hexcc: 0xB0, hexpc: 0xC0 }
                     , { index: 1, channel: 2, hexon: 0x91, hexoff: 0x81, hexcc: 0xB1, hexpc: 0xC1 }
                     , { index: 2, channel: 3, hexon: 0x92, hexoff: 0x82, hexcc: 0xB2, hexpc: 0xC2 }
@@ -263,10 +158,9 @@
                     , { index: 13, channel: 14, hexon: 0x9D, hexoff: 0x8D, hexcc: 0xBD, hexpc: 0xCD }
                     , { index: 14, channel: 15, hexon: 0x9E, hexoff: 0x8E, hexcc: 0xBE, hexpc: 0xCE }
                     , { index: 15, channel: 16, hexon: 0x9F, hexoff: 0x8F, hexcc: 0xBF, hexpc: 0xCF }
-                ]
-            }
-            notes() {
-                return [
+                ];
+            this.notes =
+                [
                     { index: 0, note: 'C-1', hexnote: 0x00 }
                     , { index: 1, note: 'C#-1', hexnote: 0x01 }
                     , { index: 2, note: 'D-1', hexnote: 0x02 }
@@ -396,7 +290,116 @@
                     , { index: 126, note: 'F#9', hexnote: 0x7E }
                     , { index: 127, note: 'G9', hexnote: 0x7F }
                 ]
-            } 
+            };            
+            static NoteMidiMessage = class NoteMidiMessage {
+                constructor(output, state, channel, note, velocity, delay) {
+                    this.output = output,
+                    this.state = state,
+                    this.channel = channel;
+                    this.note = note;
+                    this.velocity = velocity;
+                    this.delay = delay;
+                    console.log("NoteMidiMessage instance created");
+                }
+                sendNoteMidiMessage() {
+                    //output.send([sendmg.channel, sendmg.valuea, sendmg.valueb]);
+                    //this.output.send([this.channel, this.note, this.velocity]);
+                    this.output.send([this.channel, this.note, this.velocity]);
+                    this.output.send([0x80, this.note, 0], performance.now() + 500);
+                }
+            };
+            static PcMidiMessage = class PcMidiMessage {
+                constructor(channel, program) {
+                    this.channel = channel;
+                    this.program = program;
+                    console.log("PcMidiMessage instance created");
+                }
+                sendPcMidiMessage(sendpcmidimessage) {
+                    return sendpcmidimessage;
+                }
+            };
+            static CcMidiMessage = class CcMidiMessage {
+                constructor(channel, cc, value) {
+                    this.channel = channel;
+                    this.cc = cc;
+                    this.value = value;
+                    console.log("CcMidiMessage instance created");
+                }
+                sendCcMidiMessage(sendccmidimessage) {
+                    return sendccmidimessage;
+                }
+            };
+            static MidiDevice = class MidiDevice {
+                constructor(id, name, input, output, connected) {
+                    this.id = id;
+                    this.name = name;
+                    this.input = input;
+                    this.output = output;
+                    this.connected = connected;
+                    console.log("MidiDevice instance created");
+                }
+            };
+            static NoteMidiMessages = class NoteMidiMessages {
+                constructor(notemidimessages = []) {
+                    this.notemidimessages = notemidimessages;
+                    console.log("NoteMidiMessages instance created");
+                }
+            };
+            static PcMidiMessages = class PcMidiMessages {
+                constructor(pcmidimessages = []) {
+                    this.pcmidimessages = pcmidimessages;
+                    console.log("PcMidiMessages instance created");
+                }
+            };
+            static CcMidiMessages = class CcMidiMessages {
+                constructor(ccmidimessages = []) {
+                    this.ccmidimessages = ccmidimessages;
+                    console.log("CcMidiMessages instance created");
+                }
+            };
+            static MidiDevices = class MidiDevices {
+                constructor(inputs = [], outputs = []) {
+                    this.inputs = inputs;
+                    this.outputs = outputs;
+                    console.log("MidiDevices instance created");
+                }
+                getMidiDevices(midiAccess) {
+                    for (const input of midiAccess.inputs.values()) {
+                        console.log(`Input: ${input.name} (${input.id})`);
+                        // Listen for incoming MIDI messages
+                        //input.close();
+                        input.onmidimessage = (event) => {
+                            console.log(`INPUT MIDI Device: ${input.name} | Message: ${event.data}`);
+                        };
+                        this.inputs.push(input);
+                    }
+                    for (const output of midiAccess.outputs.values()) {
+                        console.log(`output: ${output.name} (${output.id})`);
+                        // Listen for incoming MIDI messages
+                        //input.close();
+                        output.onmidimessage = (event) => {
+                            console.log(`OUTPUT MIDI Device: ${output.name} | Message: ${event.data}`);
+                        };
+                        this.outputs.push(output);
+                    }
+                    return this;                    
+                }
+            };
+            static MidiAccess = class MidiAccess {
+                constructor(access) {
+                    this.access = access;
+                    console.log("MidiAccess instance created");
+                }
+                getMidiAccess() {
+                    if (navigator.requestMIDIAccess) {
+                        this.access = true;
+                    } else {
+                        this.access = false;
+                        console.log('Web MIDI is not supported in this browser.');
+                    }
+                    return this;
+                }
+            };
         }
 
         class SendMidiMessage {
@@ -432,9 +435,9 @@
         midimsg.type = "pc";
         midimsg.channel = 1;
 
-        const vals = new Midimalist().chonoffccpc();
+/*         const vals = new Midimalist.chonoffccpc;
         let val0 = vals.find((element) => element.channel === 1);
-        let val1 = vals.find((element) => element.channel === 12);
+        let val1 = vals.find((element) => element.channel === 12); */
         
         /* const auto = new Auto("Fiat", "500") */;   
         function noteonsend(output) {
@@ -752,7 +755,7 @@
         function onMIDISuccess(midiAccess) {
             console.log('MIDI access granted');
             
-            let devices = new Midimalist
+            devices = new Midimalist
             .MidiDevices()
             .getMidiDevices(midiAccess);
             //devices.filter(device => device.type === 'input' && device.manufacturer === 'Akai Professional') // tutte
@@ -770,14 +773,20 @@
 
             devices.outputs.forEach(output => {
 
-                    noteonsend(output);
+/*                     noteonsend(output);
                     noteoffsend(output);
                     ccsend(output);
-                    pcsend(output);
+                    pcsend(output); */
                 
 
                 
             });
+
+
+/*         let sendnote = new Midimalist.NoteMidiMessage();
+        sendnote.output = devices.outputs[8];
+        sendnote.sendNoteMidiMessage() */
+
 /*             // List available outputs
             for (const output of midiAccess.outputs.values()) {
                 //console.log(`Output: ${output.name} (${output.id})`);
@@ -812,12 +821,19 @@
             console.error(`Failed to get MIDI access - ${msg}`);
         }   
 
+        function playnote() {
+            let mm = new Midimalist;
+            let nota = mm.notes.find(note => note.note === 'C4')
+            let sendnote = new Midimalist.NoteMidiMessage(devices.outputs[7], true, 0x90, nota.hexnote, 127).sendNoteMidiMessage();       
+            //sendnote.sendNoteMidiMessage();
+            //console.log("Ciao!");
+        }
     </script>
     </head>
 <body>
 
 <h1>midimalist</h1>
 <p>midimalist</p>
-
+<input type="button" value="PLAY NOTE" onclick="playnote()"
 </body>
 </html>

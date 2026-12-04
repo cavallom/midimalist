@@ -17,10 +17,11 @@
   "author": "Massimo Cavallo",
   "type": "commonjs",
   "main": "index.js",
-  "directories": {
-    "doc": "doc"
-  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
-  }
+  },
+    "files": [
+    "README.md",
+    "LICENSE"
+  ]
 }

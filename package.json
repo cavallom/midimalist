@@ -1,0 +1,26 @@
+{
+  "name": "midimalist",
+  "version": "1.0.0",
+  "description": "Web Midi API interface",
+  "keywords": [
+    "midi"
+  ],
+  "homepage": "https://github.com/cavallom/midimalist#readme",
+  "bugs": {
+    "url": "https://github.com/cavallom/midimalist/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cavallom/midimalist.git"
+  },
+  "license": "ISC",
+  "author": "Massimo Cavallo",
+  "type": "commonjs",
+  "main": "index.js",
+  "directories": {
+    "doc": "doc"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

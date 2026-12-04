@@ -1,16 +1,14 @@
 # midimalist
 
-Italian localized validation library. Since the package is localized, by choice some of the code and documentation are also localized.
+Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a JavaScript class module. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing MIDI messages.
 
-- [valitalor](#valitalor)
+- [midimalist](#midimalist)
   - [Installation](#installation)
-    - [Package check](#package-check)
   - [Usage](#usage)
-    - [isCodiceFiscale](#iscodicefiscale)
-    - [isIBAN](#isiban)
-    - [isPartitaIVA](#ispartitaiva)
-    - [isTargaAuto](#istargaauto)
-    - [isTargaMoto](#istargamoto)
+    - [Devices class](#Devices-class)
+    - [Note class](#Note-class)
+    - [PC class](#Pc-class)
+    - [Cc class](#Cc-class)
   - [License](#license)
 
 ## Installation
@@ -18,61 +16,57 @@ Italian localized validation library. Since the package is localized, by choice 
 You can install this package via npm.
 
 ```bash
-npm i valitalor
+npm i midimalist
 ```
 
-### Package check
+## Usage
 
-Just to check the success of the installation, also returns basic package information.
+### Devices class
+
+Returns an object containing the available MIDI devices, divided into input and output subsets.
 
 | Param | Type | Mandatory | Description |
 | ----- | ---- | ----------- | --------- |
 |  |  |  | No parameters are required |
 
 ```bash
-const valita = require('valitalor');
-console.log(valita.itWorks());
+let MIDI_DEVICES = new _Midimalist
+  .Devices()
+  .get(midiAccess).devices;
 
-#output : { json } > {
-#    "itWorks": "Yes, it works!",
-#    "package": "valitalor",
-#    "version": "1.0.3"
-#}
+#output : querable collection of input and output MIDI devices
 ```
 
-## Usage
+### Note class
 
-### isCodiceFiscale
+Send a note message to the selected MIDI device.
 
-Validation of the "Codice Fiscale" (individual TAX code) including verification of the control character.
-
-| Param | Type | Mandatory | Description |
-| ----- | ---- | ----------- | --------- |
-| codicefiscale | string | true | Codice Fiscale |
+| Param | Type | Mandatory | Default | Description |
+| ----- | ---- | ----------- | ------- | --------- |
+| output | object | true | none | MIDI device |
+| play | bool | false | true | true = play note - false = note off |
+| channel | integer | false | 1 | MIDI channel where to send note [1-16] |
+| note | string | false | 'C4' | note to play |
+| velocity | integer | false | 127 | note velocity [0-127] |
+| delayon | integer | false | 0 | delay in the execution of the note |
+| velocity | integer | false | 500 | delay in the note's release |
 
 ```bash
-const valita = require('valitalor');
-console.log(valita.isCodiceFiscale('<codicefiscale>'));
+let notesendresult = new _Midimalist
+    .Note(
+        MIDI_DEVICES.outputs.find(device => device.name === 'JT MINI MIDI 1') 
+        , true
+        , 1
+        , "C4"
+        , 127
+        , 0
+        , 1000)
+    .send();    
 
-#output : bool > true | false
+#output : Submission result message.
 ```
 
-### isIBAN
-
-Formal validation of the IBAN bank account code.
-
-| Param | Type | Mandatory | Description |
-| ----- | ---- | ----------- | --------- |
-| IBAN | string | true | IBAN |
-
-```bash
-const valita = require('valitalor');
-console.log(valita.isIBAN('<IBAN>'));
-
-#output : bool > true | false
-```
-
-### isPartitaIVA
+### Pc class
 
 Validation of the "Partita IVA" (VAT code) including verification of the control number.
 
@@ -87,7 +81,7 @@ console.log(valita.isPartitaIVA('<partitIVA>'));
 #output : bool > true | false
 ```
 
-### isTargaAuto
+### Cc class
 
 Formal validation of the car license plate number.
 
@@ -98,21 +92,6 @@ Formal validation of the car license plate number.
 ```bash
 const valita = require('valitalor');
 console.log(valita.isTargaAuto('<targa>'));
-
-#output : bool > true | false
-```
-
-### isTargaMoto
-
-Formal validation of the motorcycle license plate number.
-
-| Param | Type | Mandatory | Description |
-| ----- | ---- | ----------- | --------- |
-| targa | string | true | Motorcycle license plate number |
-
-```bash
-const valita = require('valitalor');
-console.log(valita.isTargaMoto('<codicefiscale>'));
 
 #output : bool > true | false
 ```

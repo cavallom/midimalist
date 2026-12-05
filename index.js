@@ -405,12 +405,18 @@ class Midimalist {
             }
         }
 
-        getInputDevices() {
+        getInputs() {
             return this.initialized ? this.inputs : [];
         }
+        getInputByName(devicename) {
+            return this.initialized ? this.inputs.find(device => device.name === devicename) : ''; 
+        }
 
-        getOutputDevices() {
+        getOutputs() {
             return this.initialized ? this.outputs : [];
+        }
+        getOutputByName(devicename) {
+            return this.initialized ? this.outputs.find(device => device.name === devicename) : ''; 
         }
     } 
 }

@@ -298,11 +298,14 @@ class Midimalist {
         ]           
     Note = class Note {
         /**
-         * Note.
-         * @param {output} output - The name of the instance.
-         * @param {bool} state - The age of the instance.
-         * @param {int} channel - The age of the instance.
-         * @param {string} note - The age of the instance.
+         * Note constructor.
+         * @param {output} output - MIDI device from Devices class
+         * @param {bool} play - true = play note - false = note off
+         * @param {integer} channel - MIDI channel where to send note [1-16]
+         * @param {string} note - note to play
+         * @param {integer} velocity - note velocity [0-127]
+         * @param {integer} delayon - delay in the execution of the note
+         * @param {integer} delayoff - delay in the note's release
          */               
         constructor(output, play = true, channel = 1, note = "C4", velocity = 127, delayon = 0, delayoff = 500) {
             this.output = output,
@@ -333,6 +336,12 @@ class Midimalist {
         }
     };
     Pc = class Pc {
+        /**
+         * Pc constructor.
+         * @param {output} output - MIDI device from Devices class
+         * @param {integer} channel - MIDI channel where to send note [1-16]
+         * @param {integer} program - dprogram to switch to
+         */  
         constructor(output, channel = 1, program = 1) {
             this.output = output,
             this.channel = channel;
@@ -353,6 +362,13 @@ class Midimalist {
         }
     };
     Cc = class Cc {
+        /**
+         * Cc constructor.
+         * @param {output} output - MIDI device from Devices class
+         * @param {integer} channel - MIDI channel where to send note [1-16]
+         * @param {integer} cc - control to change
+         * @param {integer} value - value to assign the control
+         */  
         constructor(output, channel = 1, cc = 0, value = 0) {
             this.output = output,
             this.channel = channel;
@@ -374,7 +390,13 @@ class Midimalist {
             return resultMsg;
         }
     };
-    Devices = class Devices {
+        /**
+         * Devices constructor.
+         * @param {inputs[]} inputs - MIDI inputs Devices
+         * @param {outputs[]} outputs - MIDI outputs Devices
+         * @param {bool} initialized - MIDI Devices initialized state
+         */ 
+        Devices = class Devices {
         constructor() {
             this.inputs = [];
             this.outputs = [];

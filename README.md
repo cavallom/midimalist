@@ -43,7 +43,7 @@ Send a note message to the selected MIDI device.
 
 | Param | Type | Mandatory | Default | Description |
 | ----- | ---- | ----------- | ------- | --------- |
-| output | object | true | none | MIDI device from Device class |
+| output | object | true | none | MIDI device from Devices class |
 | play | bool | false | true | true = play note - false = note off |
 | channel | integer | false | 1 | MIDI channel where to send note [1-16] |
 | note | string | false | 'C4' | note to play |

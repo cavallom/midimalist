@@ -408,6 +408,55 @@ class Midimalist {
             return { devices: this, resultMsg: resultMsg };            
         }
     };
+MidiDeviceManager = class MidiDeviceManager {
+  constructor() {
+    this.inputs = [];
+    this.outputs = [];
+    this.initialized = false;
+  }
+
+  async init() {
+    if (!navigator.requestMIDIAccess) {
+      console.error("Web MIDI API is not supported in this browser.");
+      return false;
+    }
+
+    try {
+      const midiAccess = await navigator.requestMIDIAccess();
+      this.inputs = Array.from(midiAccess.inputs.values());
+      this.outputs = Array.from(midiAccess.outputs.values());
+      this.initialized = true;
+      
+      // Listen for device connection/disconnection events
+      midiAccess.onstatechange = () => {
+        console.log("MIDI device state changed");
+        // Re-fetch devices if needed, or handle specific port updates
+      };
+      
+      return true;
+    } catch (err) {
+      console.error("Failed to initialize MIDI access:", err);
+      return false;
+    }
+  }
+
+  getInputDevices() {
+    return this.initialized ? this.inputs : [];
+  }
+
+  getOutputDevices() {
+    return this.initialized ? this.outputs : [];
+  }
+}
+
+// Usage
+/* const midiManager = new MidiDeviceManager();
+midiManager.init().then(success => {
+  if (success) {
+    console.log("Inputs:", midiManager.getInputDevices());
+    console.log("Outputs:", midiManager.getOutputDevices());
+  }
+}); */   
 }
 
 export { Midimalist };

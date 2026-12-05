@@ -333,7 +333,7 @@ class Midimalist {
         }
     };
     Pc = class Pc {
-        constructor(output, channel, program) {
+        constructor(output, channel = 1, program = 1) {
             this.output = output,
             this.channel = channel;
             this.program = program;
@@ -353,7 +353,7 @@ class Midimalist {
         }
     };
     Cc = class Cc {
-        constructor(output, channel, cc, value) {
+        constructor(output, channel = 1, cc = 0, value = 0) {
             this.output = output,
             this.channel = channel;
             this.cc = cc;

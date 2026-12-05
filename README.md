@@ -30,9 +30,14 @@ Returns an object containing the available MIDI devices, divided into input and 
 |  |  |  | No parameters are required |
 
 ```bash
-let MIDI_DEVICES = new _Midimalist
-  .Devices()
-  .get(midiAccess).devices;
+let MIDI_DEVICES;
+
+const _Devices = new _Midimalist.Devices();
+_Devices.init().then(success => {
+  if (success) {
+      MIDI_DEVICES = _Devices;
+  }
+});  
 
 #output : querable collection of input and output MIDI devices
 ```
@@ -68,32 +73,46 @@ let notesendresult = new _Midimalist
 
 ### Pc class
 
-Validation of the "Partita IVA" (VAT code) including verification of the control number.
+Send a program change message to the selected MIDI device.
 
-| Param | Type | Mandatory | Description |
-| ----- | ---- | ----------- | --------- |
-| partitIVA | string | true | "Partita IVA" (VAT code) |
+| Param | Type | Mandatory | Default | Description |
+| ----- | ---- | ----------- | ------- | --------- |
+| output | object | true | none | MIDI device from Devices class |
+| channel | integer | false | 1 | MIDI channel where to send note [1-16] |
+| program | integer | false | 1 | program to switch to |
 
 ```bash
-const valita = require('valitalor');
-console.log(valita.isPartitaIVA('<partitIVA>'));
+let pcsendresult = new _Midimalist
+    .Pc(
+        MIDI_DEVICES.outputs.find(d => d.name.includes("FM"))
+        , 1
+        , 7)
+    .send();     
 
-#output : bool > true | false
+#output : Submission result message.
 ```
 
 ### Cc class
 
-Formal validation of the car license plate number.
+Send a control change message to the selected MIDI device.
 
-| Param | Type | Mandatory | Description |
-| ----- | ---- | ----------- | --------- |
-| targa | string | true | Car license plate number |
+| Param | Type | Mandatory | Default | Description |
+| ----- | ---- | ----------- | ------- | --------- |
+| output | object | true | none | MIDI device from Devices class |
+| channel | integer | false | 1 | MIDI channel where to send note [1-16] |
+| cc | integer | false | 0 | control to change |
+| value | integer | false | 0 | value to assign the control |
 
 ```bash
-const valita = require('valitalor');
-console.log(valita.isTargaAuto('<targa>'));
+let ccsendresult = new _Midimalist
+    .Cc(
+        MIDI_DEVICES.outputs.find(d => d.name.includes("4000"))
+        , 1
+        , 74
+        , 1)
+    .send();  
 
-#output : bool > true | false
+#output : Submission result message.
 ```
 
 ## License

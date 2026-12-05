@@ -375,88 +375,44 @@ class Midimalist {
         }
     };
     Devices = class Devices {
-        constructor(inputs = [], outputs = []) {
-            this.inputs = inputs;
-            this.outputs = outputs;
-            console.log("Devices instance created");
+        constructor() {
+            this.inputs = [];
+            this.outputs = [];
+            this.initialized = false;
         }
-        get(midiAccess) {
-            let resultMsg = "";
-            try {                    
-                for (const input of midiAccess.inputs.values()) {
-                    console.log(`Input: ${input.name} (${input.id})`);
-                    // Listen for incoming MIDI messages
-                    //input.close();
-                    input.onmidimessage = (event) => {
-                        console.log(`INPUT MIDI Device: ${input.name} | Message: ${event.data}`);
-                    };
-                    this.inputs.push(input);
-                }
-                for (const output of midiAccess.outputs.values()) {
-                    console.log(`output: ${output.name} (${output.id})`);
-                    // Listen for incoming MIDI messages
-                    //input.close();
-                    output.onmidimessage = (event) => {
-                        console.log(`OUTPUT MIDI Device: ${output.name} | Message: ${event.data}`);
-                    };
-                    this.outputs.push(output);
-                }
-                resultMsg = `Devices.get() OK`;
-            } catch (error) {
-                resultMsg = `Devices.get() KO > ${error.message}`;
+
+        async init() {
+            if (!navigator.requestMIDIAccess) {
+                console.error("Web MIDI API is not supported in this browser.");
+                return false;
             }
-            return { devices: this, resultMsg: resultMsg };            
+            try {
+                const midiAccess = await navigator.requestMIDIAccess();
+                this.inputs = Array.from(midiAccess.inputs.values());
+                this.outputs = Array.from(midiAccess.outputs.values());
+                this.initialized = true;
+                
+                // Listen for device connection/disconnection events
+                midiAccess.onstatechange = () => {
+                    console.log("MIDI device state changed");
+                    // Re-fetch devices if needed, or handle specific port updates
+                };
+                
+                return true;
+            } catch (err) {
+                console.error("Failed to initialize MIDI access:", err);
+                return false;
+            }
         }
-    };
-MidiDeviceManager = class MidiDeviceManager {
-  constructor() {
-    this.inputs = [];
-    this.outputs = [];
-    this.initialized = false;
-  }
 
-  async init() {
-    if (!navigator.requestMIDIAccess) {
-      console.error("Web MIDI API is not supported in this browser.");
-      return false;
-    }
+        getInputDevices() {
+            return this.initialized ? this.inputs : [];
+        }
 
-    try {
-      const midiAccess = await navigator.requestMIDIAccess();
-      this.inputs = Array.from(midiAccess.inputs.values());
-      this.outputs = Array.from(midiAccess.outputs.values());
-      this.initialized = true;
-      
-      // Listen for device connection/disconnection events
-      midiAccess.onstatechange = () => {
-        console.log("MIDI device state changed");
-        // Re-fetch devices if needed, or handle specific port updates
-      };
-      
-      return true;
-    } catch (err) {
-      console.error("Failed to initialize MIDI access:", err);
-      return false;
-    }
-  }
-
-  getInputDevices() {
-    return this.initialized ? this.inputs : [];
-  }
-
-  getOutputDevices() {
-    return this.initialized ? this.outputs : [];
-  }
-}
-
-// Usage
-/* const midiManager = new MidiDeviceManager();
-midiManager.init().then(success => {
-  if (success) {
-    console.log("Inputs:", midiManager.getInputDevices());
-    console.log("Outputs:", midiManager.getOutputDevices());
-  }
-}); */   
+        getOutputDevices() {
+            return this.initialized ? this.outputs : [];
+        }
+    } 
 }
 
 export { Midimalist };

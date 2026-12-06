@@ -1,6 +1,6 @@
 # midimalist
 
-Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a JavaScript class module. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing MIDI messages.
+Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a JavaScript class module. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing and send MIDI messages.
 
 - [midimalist](#midimalist)
   - [Installation](#installation)
@@ -39,12 +39,13 @@ _Devices.init().then(success => {
   }
 });  
 
-#output : querable collection of input and output MIDI devices
+#output : queryable collection of input and output MIDI devices
 ```
 
 ### Note class
 
 Send a note message to the selected MIDI device.
+The function always includes the release of the note, which defaults to 500 milliseconds but can be customized using the `delayoff` parameter. Although not strictly necessary, the call can also be used to release a note by passing `false` for the `play` parameter. With the exception of the `output` parameter, all other parameters are optional. Calling the function with only the `output` parameter specified will play the note 'C4' using the default settings.
 
 | Param | Type | Mandatory | Default | Description |
 | ----- | ---- | ----------- | ------- | --------- |
@@ -54,7 +55,7 @@ Send a note message to the selected MIDI device.
 | note | string | false | 'C4' | note to play |
 | velocity | integer | false | 127 | note velocity [0-127] |
 | delayon | integer | false | 0 | delay in the execution of the note |
-| velocity | integer | false | 500 | delay in the note's release |
+| delayoff | integer | false | 500 | delay in the note's release |
 
 ```bash
 let notesendresult = new _Midimalist

@@ -1,6 +1,6 @@
 {
   "name": "midimalist",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Web Midi API interface",
   "keywords": [
     "midi"
@@ -13,7 +13,7 @@
     "type": "git",
     "url": "git+https://github.com/cavallom/midimalist.git"
   },
-  "license": "ISC",
+  "license": "MIT",
   "author": "Massimo Cavallo",
   "type": "commonjs",
   "main": "index.js",

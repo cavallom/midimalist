@@ -34,7 +34,7 @@ You can reference the installed script within the HEAD section of the HTML page.
 Alternatively, if you do not want to use npm to install the package, you can reference it directly using UNPKG.
 
 ```bash
-<script src="https://unpkg.com/midimalist@1.0.1/dist/midimalist.js"></script>
+<script src="https://unpkg.com/midimalist@1.0.3/midimalist.js"></script>
 ```
 
 ## Usage

@@ -26,7 +26,7 @@ npm i midimalist
 You can reference the installed script within the HEAD section of the HTML page.
 
 ```bash
-<script src="../dist/midimalist.js"></script>
+<script src="../midimalist/index.js"></script>
 ```
 
 ## UNPKG

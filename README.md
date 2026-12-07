@@ -1,6 +1,6 @@
 # midimalist
 
-Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a JavaScript class module developed to operate within a simple HTML page. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing and send MIDI messages.
+Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a JavaScript class module developed to operate within a HTML page. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing and send MIDI messages.
 
 - [midimalist](#midimalist)
   - [Installation](#installation)
@@ -23,7 +23,7 @@ npm i midimalist
 
 ## Declaration
 
-You can reference the installedscript within the HEAD section of the HTML page.
+You can reference the installed script within the HEAD section of the HTML page.
 
 ```bash
 <script src="../dist/midimalist.js"></script>

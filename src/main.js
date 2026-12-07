@@ -295,8 +295,9 @@ class Midimalist {
             , { index: 125, note: 'F9', hexnote: 0x7D }
             , { index: 126, note: 'F#9', hexnote: 0x7E }
             , { index: 127, note: 'G9', hexnote: 0x7F }
-        ]           
-    Note = class Note {
+        ]
+}          
+Midimalist.Note = class {
         /**
          * Note constructor.
          * @param {output} output - MIDI device from Devices class
@@ -335,7 +336,7 @@ class Midimalist {
             return resultMsg;
         }
     };
-    Pc = class Pc {
+Midimalist.Pc = class {
         /**
          * Pc constructor.
          * @param {output} output - MIDI device from Devices class
@@ -361,7 +362,7 @@ class Midimalist {
             return resultMsg;
         }
     };
-    Cc = class Cc {
+Midimalist.Cc = class {
         /**
          * Cc constructor.
          * @param {output} output - MIDI device from Devices class
@@ -390,57 +391,56 @@ class Midimalist {
             return resultMsg;
         }
     };
-        /**
-         * Devices constructor.
-         * @param {inputs[]} inputs - MIDI inputs Devices
-         * @param {outputs[]} outputs - MIDI outputs Devices
-         * @param {bool} initialized - MIDI Devices initialized state
-         */ 
-        Devices = class Devices {
-        constructor() {
-            this.inputs = [];
-            this.outputs = [];
-            this.initialized = false;
-        }
+/**
+ * Devices constructor.
+ * @param {inputs[]} inputs - MIDI inputs Devices
+ * @param {outputs[]} outputs - MIDI outputs Devices
+ * @param {bool} initialized - MIDI Devices initialized state
+ */ 
+Midimalist.Devices = class {
+    constructor() {
+        this.inputs = [];
+        this.outputs = [];
+        this.initialized = false;
+    }
 
-        async init() {
-            if (!navigator.requestMIDIAccess) {
-                console.error("Web MIDI API is not supported in this browser.");
-                return false;
-            }
-            try {
-                const midiAccess = await navigator.requestMIDIAccess();
-                this.inputs = Array.from(midiAccess.inputs.values());
-                this.outputs = Array.from(midiAccess.outputs.values());
-                this.initialized = true;
-                
-                // Listen for device connection/disconnection events
-                midiAccess.onstatechange = () => {
-                    console.log("MIDI device state changed");
-                    // Re-fetch devices if needed, or handle specific port updates
-                };
-                
-                return true;
-            } catch (err) {
-                console.error("Failed to initialize MIDI access:", err);
-                return false;
-            }
+    async init() {
+        if (!navigator.requestMIDIAccess) {
+            console.error("Web MIDI API is not supported in this browser.");
+            return false;
         }
+        try {
+            const midiAccess = await navigator.requestMIDIAccess();
+            this.inputs = Array.from(midiAccess.inputs.values());
+            this.outputs = Array.from(midiAccess.outputs.values());
+            this.initialized = true;
+            
+            // Listen for device connection/disconnection events
+            midiAccess.onstatechange = () => {
+                console.log("MIDI device state changed");
+                // Re-fetch devices if needed, or handle specific port updates
+            };
+            
+            return true;
+        } catch (err) {
+            console.error("Failed to initialize MIDI access:", err);
+            return false;
+        }
+    }
 
-        getInputs() {
-            return this.initialized ? this.inputs : [];
-        }
-        getInputByName(devicename) {
-            return this.initialized ? this.inputs.find(device => device.name === devicename) : ''; 
-        }
+    getInputs() {
+        return this.initialized ? this.inputs : [];
+    }
+    getInputByName(devicename) {
+        return this.initialized ? this.inputs.find(device => device.name === devicename) : ''; 
+    }
 
-        getOutputs() {
-            return this.initialized ? this.outputs : [];
-        }
-        getOutputByName(devicename) {
-            return this.initialized ? this.outputs.find(device => device.name === devicename) : ''; 
-        }
-    } 
+    getOutputs() {
+        return this.initialized ? this.outputs : [];
+    }
+    getOutputByName(devicename) {
+        return this.initialized ? this.outputs.find(device => device.name === devicename) : ''; 
+    }
 }
 
 export { Midimalist };

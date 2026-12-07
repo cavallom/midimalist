@@ -1,9 +1,11 @@
 # midimalist
 
-Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a JavaScript class module. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing and send MIDI messages.
+Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a JavaScript class module developed to operate within a simple HTML page. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing and send MIDI messages.
 
 - [midimalist](#midimalist)
   - [Installation](#installation)
+  - [Declaration](#Declaration)
+  - [UNPKG](#UNPKG)  
   - [Usage](#usage)
     - [Devices class](#Devices-class)
     - [Note class](#Note-class)
@@ -19,6 +21,22 @@ You can install this package via npm.
 npm i midimalist
 ```
 
+## Declaration
+
+You can reference the installedscript within the HEAD section of the HTML page.
+
+```bash
+<script src="../dist/midimalist.js"></script>
+```
+
+## UNPKG
+
+Alternatively, if you do not want to use npm to install the package, you can reference it directly using UNPKG.
+
+```bash
+<script src="https://unpkg.com/midimalist@1.0.1/dist/midimalist.js"></script>
+```
+
 ## Usage
 
 ### Devices class
@@ -30,14 +48,19 @@ Returns an object containing the available MIDI devices, divided into input and 
 |  |  |  | No parameters are required |
 
 ```bash
-let MIDI_DEVICES;
+<script type="text/javascript">
+    // Instantiate and use the class
+    const _Midimalist = midimalist.Midimalist;
+    
+    let MIDI_DEVICES;
 
-const _Devices = new _Midimalist.Devices();
-_Devices.init().then(success => {
-  if (success) {
-      MIDI_DEVICES = _Devices;
-  }
-});  
+    const _Devices = new _Midimalist.Devices;
+    _Devices.init().then(success => {
+    if (success) {
+        MIDI_DEVICES = _Devices;
+    }
+    });             
+</script>
 
 #output : queryable collection of input and output MIDI devices
 ```

@@ -3,9 +3,7 @@
 Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a JavaScript class module developed to operate within a HTML page. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing and send MIDI messages.
 
 - [midimalist](#midimalist)
-  - [Installation](#installation)
-  - [Declaration](#Declaration)
-  - [UNPKG](#UNPKG)  
+  - [Point the script](#Point-the-script)  
   - [Usage](#usage)
     - [Devices class](#Devices-class)
     - [Note class](#Note-class)
@@ -13,28 +11,12 @@ Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a J
     - [Cc class](#Cc-class)
   - [License](#license)
 
-## Installation
+## Point the script
 
-You can install this package via npm.
-
-```bash
-npm i midimalist
-```
-
-## Declaration
-
-You can reference the installed script within the HEAD section of the HTML page.
+Without using npm, you can leverage UNPKG to point directly to the package's script by specifying the current version number or a previous one. If you prefer, you can still install the npm package locally in the usual way and point to it.
 
 ```bash
-<script src="../midimalist/index.js"></script>
-```
-
-## UNPKG
-
-Alternatively, if you do not want to use npm to install the package, you can reference it directly using UNPKG.
-
-```bash
-<script src="https://unpkg.com/midimalist@1.0.3/midimalist.js"></script>
+<script src="https://unpkg.com/midimalist@1.0.4"></script>
 ```
 
 ## Usage
@@ -43,14 +25,14 @@ Alternatively, if you do not want to use npm to install the package, you can ref
 
 Returns an object containing the available MIDI devices, divided into input and output subsets.
 
-| Param | Type | Mandatory | Description |
-| ----- | ---- | ----------- | --------- |
-|  |  |  | No parameters are required |
+| Param | Type | Mandatory | Default | Description |
+| ----- | ---- | ----------- | ------- | --------- |
+|  |  |  |  | No parameters are required |
 
 ```bash
 <script type="text/javascript">
     // Instantiate and use the class
-    const _Midimalist = midimalist.Midimalist;
+    const _Midimalist = Midimalist;
     
     let MIDI_DEVICES;
 

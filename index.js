@@ -1,4 +1,31 @@
 class Midimalist {
+    static inputmsg = {
+        _msg: null, // Private variable (conventionally prefixed with _)
+    
+        // Getter: Returns the current msg
+        get msg() {
+            return this._msg;
+        },
+    
+        // Setter: Updates the score and triggers a change event
+        set msg(newMsg) {
+            if (newMsg !== this._msg) { // Only trigger if value changed
+            const oldMsg = this._msg;
+            this._msg = newMsg;
+            // Fire a custom event or callback
+            this.onChange(newMsg, oldMsg);
+            }
+        },       
+        // Callback to handle changes (customize this!)
+        onChange(newMsg, oldMsg) {
+            console.log(`inputmsg changed from ${oldMsg} to ${newMsg}`);
+            // Example: Dispatch a DOM event (if using in a browser)
+            const event = new CustomEvent('newInputMsg', { 
+                detail: { newMsg, oldMsg } 
+            });
+            document.dispatchEvent(event);
+        }
+    };    
     static values = 
         [
             { index: 0, value: 0, hexvalue: 0x00 }
@@ -295,109 +322,109 @@ class Midimalist {
             , { index: 125, note: 'F9', hexnote: 0x7D }
             , { index: 126, note: 'F#9', hexnote: 0x7E }
             , { index: 127, note: 'G9', hexnote: 0x7F }
-        ]
+        ];
 }          
 Midimalist.Note = class {
-        /**
-         * Note constructor.
-         * @param {output} output - MIDI device from Devices class
-         * @param {bool} play - true = play note - false = note off
-         * @param {integer} channel - MIDI channel where to send note [1-16]
-         * @param {string} note - note to play
-         * @param {integer} velocity - note velocity [0-127]
-         * @param {integer} delayon - delay in the execution of the note
-         * @param {integer} delayoff - delay in the note's release
-         */               
-        constructor(output, play = true, channel = 1, note = "C4", velocity = 127, delayon = 0, delayoff = 500) {
-            this.output = output,
-            this.play = play,
-            this.channel = channel;
-            this.note = note;
-            this.velocity = velocity;
-            this.delayon = delayon;
-            this.delayoff = delayoff;
-            console.log("Note instance created");
-        }
-        send() {
-            let resultMsg = "";
-            try {
-                let note = Midimalist.notes.find(note => note.note === this.note).hexnote;
-                let channel = Midimalist.chonoffccpc.find(element => element.channel === this.channel);
-                if (this.play) {
-                    this.output.send([channel.hexon, note, this.velocity], performance.now() + this.delayon);
-                    this.output.send([channel.hexoff, note, 0], performance.now() + this.delayoff);
-                } else {
-                    this.output.send([channel.hexoff, note, 0]);
-                }
-                resultMsg = `Note.send() OK`;
-            } catch (error) {
-                resultMsg = `Note.send() KO > ${error.message}`;
+    /**
+     * Note constructor.
+     * @param {output} output - MIDI device from Devices class
+     * @param {bool} play - true = play note - false = note off
+     * @param {integer} channel - MIDI channel where to send note [1-16]
+     * @param {string} note - note to play
+     * @param {integer} velocity - note velocity [0-127]
+     * @param {integer} delayon - delay in the execution of the note
+     * @param {integer} delayoff - delay in the note's release
+     */               
+    constructor(output, play = true, channel = 1, note = "C4", velocity = 127, delayon = 0, delayoff = 500) {
+        this.output = output,
+        this.play = play,
+        this.channel = channel;
+        this.note = note;
+        this.velocity = velocity;
+        this.delayon = delayon;
+        this.delayoff = delayoff;
+        console.log("Note instance created");
+    }
+    send() {
+        let resultMsg = "";
+        try {
+            let note = Midimalist.notes.find(note => note.note === this.note).hexnote;
+            let channel = Midimalist.chonoffccpc.find(element => element.channel === this.channel);
+            if (this.play) {
+                this.output.send([channel.hexon, note, this.velocity], performance.now() + this.delayon);
+                this.output.send([channel.hexoff, note, 0], performance.now() + this.delayoff);
+            } else {
+                this.output.send([channel.hexoff, note, 0]);
             }
-            return resultMsg;
+            resultMsg = `Note.send() OK`;
+        } catch (error) {
+            resultMsg = `Note.send() KO > ${error.message}`;
         }
-    };
+        return resultMsg;
+    }
+};
 Midimalist.Pc = class {
-        /**
-         * Pc constructor.
-         * @param {output} output - MIDI device from Devices class
-         * @param {integer} channel - MIDI channel where to send note [1-16]
-         * @param {integer} program - dprogram to switch to
-         */  
-        constructor(output, channel = 1, program = 1) {
-            this.output = output,
-            this.channel = channel;
-            this.program = program;
-            console.log("Pc instance created");
+    /**
+     * Pc constructor.
+     * @param {output} output - MIDI device from Devices class
+     * @param {integer} channel - MIDI channel where to send note [1-16]
+     * @param {integer} program - dprogram to switch to
+     */  
+    constructor(output, channel = 1, program = 1) {
+        this.output = output,
+        this.channel = channel;
+        this.program = program;
+        console.log("Pc instance created");
+    }
+    send() {
+        let resultMsg = "";
+        try {                    
+            let channel = Midimalist.chonoffccpc.find(element => element.channel === this.channel);
+            let prg = Midimalist.values.find(element => element.index === this.program -1);
+            this.output.send([channel.hexpc, prg.hexvalue]);
+            resultMsg = `Pc.send() OK`;
+        } catch (error) {
+            resultMsg = `Pc.send() KO > ${error.message}`;
         }
-        send() {
-            let resultMsg = "";
-            try {                    
-                let channel = Midimalist.chonoffccpc.find(element => element.channel === this.channel);
-                let prg = Midimalist.values.find(element => element.index === this.program -1);
-                this.output.send([channel.hexpc, prg.hexvalue]);
-                resultMsg = `Pc.send() OK`;
-            } catch (error) {
-                resultMsg = `Pc.send() KO > ${error.message}`;
-            }
-            return resultMsg;
-        }
-    };
+        return resultMsg;
+    }
+};
 Midimalist.Cc = class {
-        /**
-         * Cc constructor.
-         * @param {output} output - MIDI device from Devices class
-         * @param {integer} channel - MIDI channel where to send note [1-16]
-         * @param {integer} cc - control to change
-         * @param {integer} value - value to assign the control
-         */  
-        constructor(output, channel = 1, cc = 0, value = 0) {
-            this.output = output,
-            this.channel = channel;
-            this.cc = cc;
-            this.value = value;
-            console.log("Cc instance created");
+    /**
+     * Cc constructor.
+     * @param {output} output - MIDI device from Devices class
+     * @param {integer} channel - MIDI channel where to send note [1-16]
+     * @param {integer} cc - control to change
+     * @param {integer} value - value to assign the control
+     */  
+    constructor(output, channel = 1, cc = 0, value = 0) {
+        this.output = output,
+        this.channel = channel;
+        this.cc = cc;
+        this.value = value;
+        console.log("Cc instance created");
+    }
+    send() {
+        let resultMsg = "";
+        try {                    
+            let channel = Midimalist.chonoffccpc.find(element => element.channel === this.channel);
+            let cc = Midimalist.values.find(element => element.index === this.cc);
+            let val = Midimalist.values.find(element => element.index === this.value);
+            this.output.send([channel.hexcc, cc.hexvalue, val.hexvalue]);
+            resultMsg = `Cc.send() OK`;
+        } catch (error) {
+            resultMsg = `Cc.send() KO > ${error.message}`;
         }
-        send() {
-            let resultMsg = "";
-            try {                    
-                let channel = Midimalist.chonoffccpc.find(element => element.channel === this.channel);
-                let cc = Midimalist.values.find(element => element.index === this.cc);
-                let val = Midimalist.values.find(element => element.index === this.value);
-                this.output.send([channel.hexcc, cc.hexvalue, val.hexvalue]);
-                resultMsg = `Cc.send() OK`;
-            } catch (error) {
-                resultMsg = `Cc.send() KO > ${error.message}`;
-            }
-            return resultMsg;
-        }
-    };
-/**
- * Devices constructor.
- * @param {inputs[]} inputs - MIDI inputs Devices
- * @param {outputs[]} outputs - MIDI outputs Devices
- * @param {bool} initialized - MIDI Devices initialized state
- */ 
+        return resultMsg;
+    }
+};
 Midimalist.Devices = class {
+    /**
+     * Devices constructor.
+     * @param {inputs[]} inputs - MIDI inputs Devices
+     * @param {outputs[]} outputs - MIDI outputs Devices
+     * @param {bool} initialized - MIDI Devices initialized state
+     */ 
     constructor() {
         this.inputs = [];
         this.outputs = [];
@@ -415,6 +442,32 @@ Midimalist.Devices = class {
             this.outputs = Array.from(midiAccess.outputs.values());
             this.initialized = true;
             
+            this.inputs.forEach((input) => {
+                input.onmidimessage = (event) => {
+                    const command = event.data[0] >> 4;
+                    let msgtype = "";
+                        switch (command) {
+                            case 9: // Note On
+                                msgtype = "Note On";
+                                break;
+                            case 8: // Note Off
+                                msgtype = "Note Off";
+                                break;
+                            case 11: // Control Change
+                                msgtype = "Control Change";
+                                break;
+                            case 12: // Program Change
+                                msgtype = "Program Change";
+                                break;
+                            default:
+                                msgtype = "Unknown command";                                
+                        }
+                    // event.data is a Uint8Array, e.g., [0x90, 0x45, 0x7F]
+                    console.log(event.data);
+                    Midimalist.inputmsg.msg = [input, msgtype, event.data];
+                };
+            })
+              
             // Listen for device connection/disconnection events
             midiAccess.onstatechange = () => {
                 console.log("MIDI device state changed");

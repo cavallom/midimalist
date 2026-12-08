@@ -9,6 +9,8 @@ Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a J
     - [Note class](#Note-class)
     - [PC class](#Pc-class)
     - [Cc class](#Cc-class)
+    - [Input events](#Input-events)
+    - [Routing](#Routing)           
   - [License](#license)
 
 ## Point the script
@@ -117,6 +119,56 @@ let ccsendresult = new _Midimalist
         , 74
         , 1)
     .send();  
+
+#output : Submission result message.
+```
+
+### Input events
+
+Send a control change message to the selected MIDI device.
+
+| Param | Type | Mandatory | Default | Description |
+| ----- | ---- | ----------- | ------- | --------- |
+|  |  |  |  | No parameters are required |
+
+```bash
+// Instantiate and use the class
+const _Midimalist = Midimalist;
+let _inputmsg = _Midimalist.inputmsg.msg;
+
+//listener Midimalist.inputmsg.msg
+document.addEventListener('newInputMsg', (e) => {
+    console.log(e.detail);
+    _inputmsg = e.detail.newMsg;
+
+    //your logic here
+
+});
+#output : Midimalist.inputmsg.msg.
+```
+
+### Routing
+
+Send a control change message to the selected MIDI device.
+
+| Param | Type | Mandatory | Default | Description |
+| ----- | ---- | ----------- | ------- | --------- |
+| outputs | object | true | none | MIDI devices from Devices class |
+| msgdata | object | true | none | MIDI message from newInputMsg event|
+
+```bash
+//listener Midimalist.inputmsg.msg
+document.addEventListener('newInputMsg', (e) => {
+    console.log(e.detail);
+    _inputmsg = e.detail.newMsg;
+
+    const _Routing = new _Midimalist
+        .Routing(
+            //[MIDI_DEVICES.outputs[7], MIDI_DEVICES.outputs[8], MIDI_DEVICES.outputs[9]]
+            [MIDI_DEVICES.outputs[8]]
+            , _inputmsg[2])
+        .send();
+}); 
 
 #output : Submission result message.
 ```

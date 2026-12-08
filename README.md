@@ -1,5 +1,5 @@
 
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?logo=javascript&logoColor=%23F7DF1E) ![npm](https://img.shields.io/npm/v/midimalist.svg) ![unpkg](https://img.shields.io/badge/unpkg-link-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)   
+![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?logo=javascript&logoColor=%23F7DF1E)  [![npm](https://img.shields.io/npm/v/midimalist.svg)](https://www.npmjs.com/package/midimalist)  [![unpkg](https://img.shields.io/badge/unpkg-link-blue)](https://unpkg.com/midimalist@1.0.5)  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)   
 
 # midimalist
 

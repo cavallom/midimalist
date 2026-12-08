@@ -1,3 +1,6 @@
+
+![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?logo=javascript&logoColor=%23F7DF1E) ![npm](https://img.shields.io/npm/v/midimalist.svg) ![unpkg](https://img.shields.io/badge/unpkg-link-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)   
+
 # midimalist
 
 Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a JavaScript class module developed to operate within a HTML page. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing, send and receive MIDI messages.
@@ -18,7 +21,7 @@ Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a J
 Without using npm, you can leverage UNPKG to point directly to the package's script by specifying the current version number or a previous one. If you prefer, you can still install the npm package locally in the usual way and point to it.
 
 ```bash
-<script src="https://unpkg.com/midimalist@1.0.4"></script>
+<script src="https://unpkg.com/midimalist@1.0.5"></script>
 ```
 
 ## Usage

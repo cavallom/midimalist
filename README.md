@@ -1,6 +1,6 @@
 # midimalist
 
-Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a JavaScript class module developed to operate within a HTML page. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing and send MIDI messages.
+Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a JavaScript class module developed to operate within a HTML page. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing, send and receive MIDI messages.
 
 - [midimalist](#midimalist)
   - [Point the script](#Point-the-script)  
@@ -125,7 +125,7 @@ let ccsendresult = new _Midimalist
 
 ### Input events
 
-Send a control change message to the selected MIDI device.
+Midimalist allows you to monitor MIDI messages received via input ports. Incoming messages are stored in a class variable, and each received message triggers an event that can be intercepted by adding a specific event listener, as shown in the example code. The event returns an array of three objects: the input device, the MIDI message type (Note On, Note Off, Control Change, Program Change), and the message itself. By handling this event, you can implement custom program and flow logic.
 
 | Param | Type | Mandatory | Default | Description |
 | ----- | ---- | ----------- | ------- | --------- |
@@ -149,7 +149,7 @@ document.addEventListener('newInputMsg', (e) => {
 
 ### Routing
 
-Send a control change message to the selected MIDI device.
+The routing function allows an exact copy of a message received on an input port to be redirected to one or more output devices.
 
 | Param | Type | Mandatory | Default | Description |
 | ----- | ---- | ----------- | ------- | --------- |

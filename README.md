@@ -1,9 +1,9 @@
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)  [![npm](https://img.shields.io/npm/v/midimalist.svg)](https://www.npmjs.com/package/midimalist)  [![unpkg](https://img.shields.io/badge/unpkg-link-blue)](https://unpkg.com/midimalist@1.0.5)  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)   
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)  [![npm](https://img.shields.io/npm/v/midimalist.svg)](https://www.npmjs.com/package/midimalist)  [![unpkg](https://img.shields.io/badge/unpkg-link-blue)](https://unpkg.com/midimalist@1.0.5)  [![jsDelivr CDN](https://data.jsdelivr.com/v1/package/gh/cavallom/midimalist/badge?style=rounded)](https://cdn.jsdelivr.net/gh/cavallom/midimalist/index.js)  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)   
 
 # midimalist
 
-Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a JavaScript class module developed to operate within a HTML page. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing, send and receive MIDI messages.
+**Midimalist** is an interfacing layer for the **Web MIDI API**, encapsulated within a JavaScript class module developed to operate within a HTML page. It is designed to be lightweight, simple, and minimalist, extending the Web MIDI API solely by providing syntactic simplifications for constructing, send and receive MIDI messages.
 
 - [midimalist](#midimalist)
   - [Point the script](#Point-the-script)  
@@ -18,10 +18,15 @@ Midimalist is an interfacing layer for the Web MIDI API, encapsulated within a J
 
 ## Point the script
 
-Without using npm, you can leverage UNPKG to point directly to the package's script by specifying the current version number or a previous one. If you prefer, you can still install the npm package locally in the usual way and point to it.
+Without using npm, you can leverage **UNPKG** or **jsDelivr** to point directly to the package's script by specifying the current version number or a previous one. If you prefer, you can still install the npm package locally in the usual way and point to it.
 
 ```bash
 <script src="https://unpkg.com/midimalist@1.0.5"></script>
+```
+or
+
+```bash
+<script src="https://cdn.jsdelivr.net/gh/cavallom/midimalist/index.js"></script>
 ```
 
 ## Usage
@@ -128,7 +133,7 @@ let ccsendresult = new _Midimalist
 
 ### Input events
 
-Midimalist allows you to monitor MIDI messages received via input ports. Incoming messages are stored in a class variable, and each received message triggers an event that can be intercepted by adding a specific event listener, as shown in the example code. The event returns an array of three objects: the input device, the MIDI message type (Note On, Note Off, Control Change, Program Change), and the message itself. By handling this event, you can implement custom program and flow logic.
+**Midimalist** allows you to monitor MIDI messages received via input ports. Incoming messages are stored in a class variable, and each received message triggers an event that can be intercepted by adding a specific event listener, as shown in the example code. The event returns an array of three objects: the input device, the MIDI message type (**Note On**, **Note Off**, **Control Change**, **Program Change**), and the message itself. By handling this event, you can implement custom program and flow logic.
 
 | Param | Type | Mandatory | Default | Description |
 | ----- | ---- | ----------- | ------- | --------- |

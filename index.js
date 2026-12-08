@@ -16,7 +16,7 @@ class Midimalist {
             this.onChange(newMsg, oldMsg);
             }
         },       
-        // Callback to handle changes (customize this!)
+        // Callback to handle changes
         onChange(newMsg, oldMsg) {
             console.log(`inputmsg changed from ${oldMsg} to ${newMsg}`);
             // Example: Dispatch a DOM event (if using in a browser)
@@ -336,8 +336,8 @@ Midimalist.Note = class {
      * @param {integer} delayoff - delay in the note's release
      */               
     constructor(output, play = true, channel = 1, note = "C4", velocity = 127, delayon = 0, delayoff = 500) {
-        this.output = output,
-        this.play = play,
+        this.output = output;
+        this.play = play;
         this.channel = channel;
         this.note = note;
         this.velocity = velocity;
@@ -371,7 +371,7 @@ Midimalist.Pc = class {
      * @param {integer} program - dprogram to switch to
      */  
     constructor(output, channel = 1, program = 1) {
-        this.output = output,
+        this.output = output;
         this.channel = channel;
         this.program = program;
         console.log("Pc instance created");
@@ -398,7 +398,7 @@ Midimalist.Cc = class {
      * @param {integer} value - value to assign the control
      */  
     constructor(output, channel = 1, cc = 0, value = 0) {
-        this.output = output,
+        this.output = output;
         this.channel = channel;
         this.cc = cc;
         this.value = value;
@@ -494,6 +494,32 @@ Midimalist.Devices = class {
     getOutputByName(devicename) {
         return this.initialized ? this.outputs.find(device => device.name === devicename) : ''; 
     }
+}
+Midimalist.Routing = class {
+    /**
+     * Routing constructor.
+     * @param {outputs[]} outputs - MIDI outputs Devices
+     * @param {data} msgdata - MIDI message data to routing
+     */ 
+    constructor(outputs, msgdata) {
+        this.outputs = outputs;
+        this.msgdata = msgdata;
+        console.log("Routing instance created");
+    }
+    send() {
+        let resultMsg = "";
+        try {
+
+            this.outputs.forEach((output) => {            
+                output.send(this.msgdata);
+            });
+            
+            resultMsg = `Routing.send() OK`;
+        } catch (error) {
+            resultMsg = `Routing.send() KO > ${error.message}`;
+        }
+        return resultMsg;
+    }   
 }
 
 exports = Midimalist;

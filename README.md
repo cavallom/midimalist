@@ -1,5 +1,5 @@
 
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)](#)  [![npm](https://img.shields.io/npm/v/midimalist.svg)](https://www.npmjs.com/package/midimalist)  [![unpkg](https://img.shields.io/badge/unpkg-link-blue)](https://unpkg.com/midimalist@1.0.5)  [![jsDelivr CDN](https://data.jsdelivr.com/v1/package/gh/cavallom/midimalist/badge?style=rounded)](https://cdn.jsdelivr.net/gh/cavallom/midimalist/index.js)  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)   
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)](#)  [![npm](https://img.shields.io/npm/v/midimalist.svg)](https://www.npmjs.com/package/midimalist)  [![unpkg](https://img.shields.io/badge/unpkg-link-blue)](https://unpkg.com/midimalist@1.0.6)  [![jsDelivr CDN](https://data.jsdelivr.com/v1/package/gh/cavallom/midimalist/badge?style=rounded)](https://cdn.jsdelivr.net/gh/cavallom/midimalist/index.js)  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)   
 
 # midimalist
 
@@ -13,7 +13,8 @@
     - [PC class](#Pc-class)
     - [Cc class](#Cc-class)
     - [Input events](#Input-events)
-    - [Routing](#Routing)           
+    - [Routing](#Routing)
+    - [Utilities](#Utilities)            
   - [License](#license)
 
 ## Point the script
@@ -21,7 +22,7 @@
 Without using npm, you can leverage **UNPKG** or **jsDelivr** to point directly to the package's script by specifying the current version number or a previous one. If you prefer, you can still install the npm package locally in the usual way and point to it.
 
 ```bash
-<script src="https://unpkg.com/midimalist@1.0.5"></script>
+<script src="https://unpkg.com/midimalist@1.0.6"></script>
 ```
 or
 
@@ -179,6 +180,34 @@ document.addEventListener('newInputMsg', (e) => {
 }); 
 
 #output : Submission result message.
+```
+
+## Utilities
+
+The package includes under the class **Midimalist.Utilities** numerous utility functions for converting MIDI parameter values ​​to be passed along with messages:
+1. **NIntToNote(intnote)** | MIDI note integer to note name
+1. **NIntToHex(intnote)** | MIDI note integer to note hex
+1. **NNoteToInt(notename)** | MIDI note name to note integer
+1. **NNoteToHex(notename)** | MIDI note name to note hex
+1. **NHexToNote(notehex)** | MIDI note hex to note name
+1. **NHexToInt(notehex)** | MIDI note kex to note integer
+1. **VIntToHex(valint)** | MIDI value integer to value hex
+1. **VHexToInt(valhex)** | MIDI value hex to value integer
+1. **ChNoteOnIntToHex(ch)** | MIDI channel note on integer to hex
+1. **ChNoteOffIntToHex(ch)** | MIDI channel note off integer to hex
+1. **ChCcIntToHex(ch)** | MIDI channel control change integer to hex
+1. **ChPcIntToHex(ch)** | MIDI channel program change integer to hex
+
+```bash
+// Instantiate and use the class
+const _Midimalist = Midimalist;
+
+//utilities test
+let mu = new _Midimalist.Utilities();
+let test = mu.NNoteToHex("G4");
+console.log(test);
+
+#output : conversion result or null if the value to be converted was not found in the set.
 ```
 
 ## License

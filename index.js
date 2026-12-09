@@ -323,7 +323,108 @@ class Midimalist {
             , { index: 126, note: 'F#9', hexnote: 0x7E }
             , { index: 127, note: 'G9', hexnote: 0x7F }
         ];
-}          
+}        
+Midimalist.Utilities = class {
+    //notes
+    /**
+     * NIntToNote params.
+     * @param {integer} intnote - MIDI note integer
+     */
+    NIntToNote(intnote) {  
+        let result = Midimalist.notes.find(note => note.index === intnote) || null;
+        return result ? result.note: result;
+    }
+    /**
+     * NIntToHex params.
+     * @param {integer} intnote - MIDI note integer
+     */
+    NIntToHex(intnote) {
+        let result = Midimalist.notes.find(note => note.index === intnote) || null;
+        return result ? result.hexnote : result;
+    }
+    /**
+     * NNoteToInt params.
+     * @param {string} notename - MIDI note name
+     */
+    NNoteToInt(notename) {
+        let result = Midimalist.notes.find(note => note.note === notename) || null;
+        return result ? result.index : result;
+    }
+    /**
+     * NNoteToHex params.
+     * @param {string} notename - MIDI note name
+     */
+    NNoteToHex(notename) {
+        let result = Midimalist.notes.find(note => note.note === notename) || null;
+        return result ? result.hexnote : result;
+    }
+    /**
+     * NHexToNote params.
+     * @param {hex} notehex - MIDI note hex
+     */
+    NHexToNote(notehex) {
+        let result = Midimalist.notes.find(note => note.hexnote === notehex) || null;
+        return result ? result.note : result;
+    }
+    /**
+     * NHexToInt params.
+     * @param {hex} notehex - MIDI note hex
+     */
+    NHexToInt(notehex) {
+        let result = Midimalist.notes.find(note => note.hexnote === notehex) || null;
+        return result ? result.index : result;
+    }
+    //values
+    /**
+     * VIntToHex params.
+     * @param {integer} valint - MIDI value integer
+     */
+    VIntToHex(valint) {
+        let result = Midimalist.values.find(value => value.value === valint) || null;
+        return result ? result.hexvalue : result;
+    }    
+    /**
+     * VHexToInt params.
+     * @param {hex} valhex - MIDI value hex
+     */
+    VHexToInt(valhex) {
+        let result = Midimalist.values.find(value => value.hexvalue === valhex) || null;
+        return result ? result.value : result;
+    } 
+    //chonoffccpc
+    /**
+     * ChNoteOnIntToHex params.
+     * @param {integer} ch - MIDI channel integer
+     */
+    ChNoteOnIntToHex(ch) {
+        let result = Midimalist.chonoffccpc.find(chonoffccpc => chonoffccpc.channel === ch) || null;
+        return result ? result.hexon : result;
+    }
+    /**
+     * ChNoteOffIntToHex params.
+     * @param {integer} ch - MIDI channel integer
+     */
+    ChNoteOffIntToHex(ch) {
+        let result = Midimalist.chonoffccpc.find(chonoffccpc => chonoffccpc.channel === ch) || null;
+        return result ? result.hexoff : result;
+    }
+    /**
+     * ChCcIntToHex params.
+     * @param {integer} ch - MIDI channel integer
+     */
+    ChCcIntToHex(ch) {
+        let result = Midimalist.chonoffccpc.find(chonoffccpc => chonoffccpc.channel === ch) || null;
+        return result ? result.hexcc : result;
+    }
+    /**
+     * ChPcIntToHex params.
+     * @param {integer} ch - MIDI channel integer
+     */
+    ChPcIntToHex(ch) {
+        let result = Midimalist.chonoffccpc.find(chonoffccpc => chonoffccpc.channel === ch) || null;
+        return result ? result.hexpc : result;
+    }
+}
 Midimalist.Note = class {
     /**
      * Note constructor.
@@ -348,7 +449,8 @@ Midimalist.Note = class {
     send() {
         let resultMsg = "";
         try {
-            let note = Midimalist.notes.find(note => note.note === this.note).hexnote;
+            const mu = new Midimalist.Utilities();
+            let note = mu.NNoteToHex(this.note);
             let channel = Midimalist.chonoffccpc.find(element => element.channel === this.channel);
             if (this.play) {
                 this.output.send([channel.hexon, note, this.velocity], performance.now() + this.delayon);
@@ -362,7 +464,7 @@ Midimalist.Note = class {
         }
         return resultMsg;
     }
-};
+}
 Midimalist.Pc = class {
     /**
      * Pc constructor.
@@ -378,17 +480,18 @@ Midimalist.Pc = class {
     }
     send() {
         let resultMsg = "";
-        try {                    
-            let channel = Midimalist.chonoffccpc.find(element => element.channel === this.channel);
-            let prg = Midimalist.values.find(element => element.index === this.program -1);
-            this.output.send([channel.hexpc, prg.hexvalue]);
+        try {
+            const mu = new Midimalist.Utilities();                 
+            let channel = mu.ChPcIntToHex(this.channel);
+            let prg = mu.VIntToHex(this.program -1);
+            this.output.send([channel, prg]);
             resultMsg = `Pc.send() OK`;
         } catch (error) {
             resultMsg = `Pc.send() KO > ${error.message}`;
         }
         return resultMsg;
     }
-};
+}
 Midimalist.Cc = class {
     /**
      * Cc constructor.
@@ -406,18 +509,19 @@ Midimalist.Cc = class {
     }
     send() {
         let resultMsg = "";
-        try {                    
-            let channel = Midimalist.chonoffccpc.find(element => element.channel === this.channel);
-            let cc = Midimalist.values.find(element => element.index === this.cc);
-            let val = Midimalist.values.find(element => element.index === this.value);
-            this.output.send([channel.hexcc, cc.hexvalue, val.hexvalue]);
+        try {
+            const mu = new Midimalist.Utilities();                    
+            let channel = mu.ChCcIntToHex(this.channel);
+            let cc = mu.VIntToHex(this.cc);
+            let val = mu.VIntToHex(this.value);
+            this.output.send([channel, cc, val]);
             resultMsg = `Cc.send() OK`;
         } catch (error) {
             resultMsg = `Cc.send() KO > ${error.message}`;
         }
         return resultMsg;
     }
-};
+}
 Midimalist.Devices = class {
     /**
      * Devices constructor.
@@ -521,32 +625,5 @@ Midimalist.Routing = class {
         return resultMsg;
     }   
 }
-Midimalist.Utilities = class {
-    //notes
-    NIntToNote(intnote) {
-        return Midimalist.notes.find(note => note.index === intnote).note;
-    }
-    NIntToHex(intnote) {
-        return Midimalist.notes.find(note => note.index === intnote).hexnote;
-    }
-    NNoteToInt(notename) {
-        return Midimalist.notes.find(note => note.note === notename).index;
-    }
-    NNoteToHex(notename) {
-        return Midimalist.notes.find(note => note.note === notename).hexnote;
-    }
-    NHexToNote(notehex) {
-        return Midimalist.notes.find(note => note.hexnote === notehex).note;
-    }
-    NHexToInt(notehex) {
-        return Midimalist.notes.find(note => note.hexnote === notehex).index;
-    }
-    //values
-    VIntToHex(valint) {
-        return Midimalist.values.find(value => value.value === valint).hexvalue;
-    }    
-    VHexToInt(valhex) {
-        return Midimalist.values.find(value => value.hexvalue === valhex).value;
-    } 
-}
+
 exports = Midimalist;

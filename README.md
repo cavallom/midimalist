@@ -1,5 +1,5 @@
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)  [![npm](https://img.shields.io/npm/v/midimalist.svg)](https://www.npmjs.com/package/midimalist)  [![unpkg](https://img.shields.io/badge/unpkg-link-blue)](https://unpkg.com/midimalist@1.0.5)  [![jsDelivr CDN](https://data.jsdelivr.com/v1/package/gh/cavallom/midimalist/badge?style=rounded)](https://cdn.jsdelivr.net/gh/cavallom/midimalist/index.js)  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)   
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)](#)  [![npm](https://img.shields.io/npm/v/midimalist.svg)](https://www.npmjs.com/package/midimalist)  [![unpkg](https://img.shields.io/badge/unpkg-link-blue)](https://unpkg.com/midimalist@1.0.5)  [![jsDelivr CDN](https://data.jsdelivr.com/v1/package/gh/cavallom/midimalist/badge?style=rounded)](https://cdn.jsdelivr.net/gh/cavallom/midimalist/index.js)  [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)   
 
 # midimalist
 

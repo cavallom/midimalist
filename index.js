@@ -521,5 +521,32 @@ Midimalist.Routing = class {
         return resultMsg;
     }   
 }
-
+Midimalist.Utilities = class {
+    //notes
+    NIntToNote(intnote) {
+        return Midimalist.notes.find(note => note.index === intnote).note;
+    }
+    NIntToHex(intnote) {
+        return Midimalist.notes.find(note => note.index === intnote).hexnote;
+    }
+    NNoteToInt(notename) {
+        return Midimalist.notes.find(note => note.note === notename).index;
+    }
+    NNoteToHex(notename) {
+        return Midimalist.notes.find(note => note.note === notename).hexnote;
+    }
+    NHexToNote(notehex) {
+        return Midimalist.notes.find(note => note.hexnote === notehex).note;
+    }
+    NHexToInt(notehex) {
+        return Midimalist.notes.find(note => note.hexnote === notehex).index;
+    }
+    //values
+    VIntToHex(valint) {
+        return Midimalist.values.find(value => value.value === valint).hexvalue;
+    }    
+    VHexToInt(valhex) {
+        return Midimalist.values.find(value => value.hexvalue === valhex).value;
+    } 
+}
 exports = Midimalist;

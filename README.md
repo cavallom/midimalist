@@ -19,7 +19,7 @@
 
 ## Point the script
 
-Without using npm, you can leverage **UNPKG** or **jsDelivr** to point directly to the package's script by specifying the current version number or a previous one. If you prefer, you can still install the npm package locally in the usual way and point to it.
+Without using **npm**, you can leverage **UNPKG** or **jsDelivr** to point directly to the package's script by specifying the current version number or a previous one. If you prefer, you can still install the npm package locally in the usual way and point to it.
 
 ```bash
 <script src="https://unpkg.com/midimalist@latest"></script>

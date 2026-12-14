@@ -1,4 +1,6 @@
 class Midimalist {
+    static debug = false;
+    ConsoleDebug = (msg) => { if (Midimalist.debug) { console.log(msg); } }
     static inputmsg = {
         _msg: null, // Private variable (conventionally prefixed with _)
     
@@ -18,7 +20,7 @@ class Midimalist {
         },       
         // Callback to handle changes
         onChange(newMsg, oldMsg) {
-            console.log(`inputmsg changed from ${oldMsg} to ${newMsg}`);
+            new Midimalist().ConsoleDebug(`inputmsg changed from ${oldMsg} to ${newMsg}`);
             // Example: Dispatch a DOM event (if using in a browser)
             const event = new CustomEvent('newInputMsg', { 
                 detail: { newMsg, oldMsg } 
@@ -444,7 +446,7 @@ Midimalist.Note = class {
         this.velocity = velocity;
         this.delayon = delayon;
         this.delayoff = delayoff;
-        console.log("Note instance created");
+        new Midimalist().ConsoleDebug("Note instance created");
     }
     send() {
         let resultMsg = "";
@@ -476,7 +478,7 @@ Midimalist.Pc = class {
         this.output = output;
         this.channel = channel;
         this.program = program;
-        console.log("Pc instance created");
+        new Midimalist().ConsoleDebug("Pc instance created");
     }
     send() {
         let resultMsg = "";
@@ -505,7 +507,7 @@ Midimalist.Cc = class {
         this.channel = channel;
         this.cc = cc;
         this.value = value;
-        console.log("Cc instance created");
+        new Midimalist().ConsoleDebug("Cc instance created");
     }
     send() {
         let resultMsg = "";
@@ -537,7 +539,7 @@ Midimalist.Devices = class {
 
     async init() {
         if (!navigator.requestMIDIAccess) {
-            console.error("Web MIDI API is not supported in this browser.");
+            new Midimalist().ConsoleDebug("Web MIDI API is not supported in this browser.");
             return false;
         }
         try {
@@ -567,20 +569,20 @@ Midimalist.Devices = class {
                                 msgtype = "Unknown command";                                
                         }
                     // event.data is a Uint8Array, e.g., [0x90, 0x45, 0x7F]
-                    console.log(event.data);
+                    new Midimalist().ConsoleDebug(event.data);
                     Midimalist.inputmsg.msg = [input, msgtype, event.data];
                 };
             })
               
             // Listen for device connection/disconnection events
             midiAccess.onstatechange = () => {
-                console.log("MIDI device state changed");
+                new Midimalist().ConsoleDebug("MIDI device state changed");
                 // Re-fetch devices if needed, or handle specific port updates
             };
             
             return true;
         } catch (err) {
-            console.error("Failed to initialize MIDI access:", err);
+            new Midimalist().ConsoleDebug(`Failed to initialize MIDI access: ${err}`);
             return false;
         }
     }
@@ -608,7 +610,7 @@ Midimalist.Routing = class {
     constructor(outputs, msgdata) {
         this.outputs = outputs;
         this.msgdata = msgdata;
-        console.log("Routing instance created");
+        new Midimalist().ConsoleDebug("Routing instance created");
     }
     send() {
         let resultMsg = "";

@@ -15,11 +15,12 @@
     - [Input events](#Input-events)
     - [Routing](#Routing)
     - [Utilities](#Utilities)            
+  - [Debug](#Debug)
   - [License](#license)
 
 ## Point the script
 
-Without using **npm**, you can leverage **UNPKG** or **jsDelivr** to point directly to the package's script by specifying the current version number or a previous one. If you prefer, you can still install the npm package locally in the usual way and point to it.
+Without using **npm**, you can leverage **UNPKG** or **jsDelivr** to point directly to the package's script by specifying the latest version or a previous one. If you prefer, you can still install the npm package locally in the usual way and point to it.
 
 ```bash
 <script src="https://unpkg.com/midimalist@latest"></script>
@@ -208,6 +209,26 @@ let test = mu.NNoteToHex("G4");
 console.log(test);
 
 #output : conversion result or null if the value to be converted was not found in the set.
+```
+
+## Debug
+
+The console output is customizable and can be enabled or disabled when the class is instantiated.
+
+| Param | Type | Mandatory | Default | Description |
+| ----- | ---- | ----------- | ------- | --------- |
+| msg | string | true | none | message text |
+
+```bash
+// Instantiate and use the class
+const _Midimalist = Midimalist;
+_Midimalist.debug = true; //false
+
+let nu = new _Midimalist.Utilities();
+let hex = nu.NNoteToHex("G4");
+new _Midimalist().ConsoleDebug(hex);
+
+#output : message to console.
 ```
 
 ## License

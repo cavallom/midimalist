@@ -16,7 +16,9 @@
     - [Routing](#Routing)
     - [Utilities](#Utilities)            
   - [Debug](#Debug)
-  - [License](#license)
+  - [License](#License)
+  - [Showcase](#Showcase)
+    - [r-Evolution](#r-Evolution) 
 
 ## Point the script
 
@@ -234,3 +236,20 @@ new _Midimalist().ConsoleDebug(hex);
 ## License
 
 [MIT](https://opensource.org/blog/license/mit)
+
+## Showcase
+
+Online projects using Midimalist.
+
+### r-Evolution
+
+**r-Evolution** is an experimental, beta-version tool for generating evolving sound streams.
+It serves as an instrument that helps define the scope and methods for creating "**evolutive music**"—a contemporary development of generative music.
+Evolutive music is characterized by its connection to specific events and states; for this reason, it cannot be defined as generative, as it is not self-generating.
+
+Specifically, during execution, r-Evolution uses values ​​received in response to calls to **REST web services**.
+These values ​​determine the extraction key for sequences of sounds, which are then sent to the selected MIDI output.
+MIDI output can be consumed by a physical musical instrument or, within a DAW, combined with virtual instruments.
+
+[r-Evolution](https://evolutive.buddha.rocks/)
+

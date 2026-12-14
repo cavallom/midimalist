@@ -19,6 +19,7 @@
   - [License](#License)
   - [Showcase](#Showcase)
     - [r-Evolution](#r-Evolution) 
+    - [WMCC](#WMCC)
 
 ## Point the script
 
@@ -243,6 +244,8 @@ Online projects using Midimalist.
 
 ### r-Evolution
 
+![r-Evolution](https://buddha.rocks/img/evolutive.jpg)
+
 **r-Evolution** is an experimental, beta-version tool for generating evolving sound streams.
 It serves as an instrument that helps define the scope and methods for creating "**evolutive music**"—a contemporary development of generative music.
 Evolutive music is characterized by its connection to specific events and states; for this reason, it cannot be defined as generative, as it is not self-generating.
@@ -253,3 +256,12 @@ MIDI output can be consumed by a physical musical instrument or, within a DAW, c
 
 [r-Evolution](https://evolutive.buddha.rocks/)
 
+### WMCC
+
+![WMCC](https://buddha.rocks/img/wmcc.jpg)
+
+**WMCC** is a versatile MIDI controller that can interface with any device accepting CC commands. It is suitable for use in any setting or situation.
+It features **128 knobs** (CC values ​​from 0 to 127) distributed across 8 selectable MIDI channels, which can be configured for read-only operation.
+It includes editable descriptive labels and retains your selection state upon reopening. An essential tool for anyone involved in making music.
+
+[WMCC](https://buddha.rocks/tools/wmcc)

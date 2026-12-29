@@ -1,6 +1,6 @@
 {
   "name": "midimalist",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Web Midi API interface",
   "keywords": [
     "midi"

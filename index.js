@@ -184,12 +184,6 @@ class Midimalist {
             , { index: 1, note: 'C#-1', hexnote: 0x01 }
             , { index: 2, note: 'D-1', hexnote: 0x02 }
             , { index: 3, note: 'D#-1', hexnote: 0x03 }
-            , { index: 17, note: 'F0', hexnote: 0x11 }
-            , { index: 18, note: 'F#0', hexnote: 0x12 }
-            , { index: 19, note: 'G0', hexnote: 0x13 }
-            , { index: 20, note: 'G#0', hexnote: 0x14 }
-            , { index: 21, note: 'A0', hexnote: 0x15 }
-            , { index: 22, note: 'A#0', hexnote: 0x16 }
             , { index: 4, note: 'E-1', hexnote: 0x04 }
             , { index: 5, note: 'F-1', hexnote: 0x05 }
             , { index: 6, note: 'F#-1', hexnote: 0x06 }
@@ -201,7 +195,7 @@ class Midimalist {
             , { index: 12, note: 'C0', hexnote: 0x0C }
             , { index: 13, note: 'C#0', hexnote: 0x0D }
             , { index: 14, note: 'D0', hexnote: 0x0E }
-            , { index: 1, note: 'D#0', hexnote: 0x0F }
+            , { index: 15, note: 'D#0', hexnote: 0x0F }
             , { index: 16, note: 'E0', hexnote: 0x10 }
             , { index: 17, note: 'F0', hexnote: 0x11 }
             , { index: 18, note: 'F#0', hexnote: 0x12 }
@@ -277,16 +271,6 @@ class Midimalist {
             , { index: 88, note: 'E6', hexnote: 0x58 }
             , { index: 89, note: 'F6', hexnote: 0x59 }
             , { index: 90, note: 'F#6', hexnote: 0x5A }
-            , { index: 118, note: 'A#8', hexnote: 0x76 }
-            , { index: 119, note: 'B8', hexnote: 0x77 }
-            , { index: 120, note: 'C9', hexnote: 0x78 }
-            , { index: 121, note: 'C#9', hexnote: 0x79 }
-            , { index: 122, note: 'D9', hexnote: 0x7A }
-            , { index: 123, note: 'D#9', hexnote: 0x7B }
-            , { index: 124, note: 'E9', hexnote: 0x7C }
-            , { index: 125, note: 'F9', hexnote: 0x7D }
-            , { index: 126, note: 'F#9', hexnote: 0x7E }
-            , { index: 127, note: 'G9', hexnote: 0x7F }
             , { index: 91, note: 'G6', hexnote: 0x5B }
             , { index: 92, note: 'G#6', hexnote: 0x5C }
             , { index: 93, note: 'A6', hexnote: 0x5D }
